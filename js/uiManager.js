@@ -120,7 +120,8 @@
         <div class="menu-backdrop">
           <div class="menu-card">
             <div class="game-logo-wrap">
-              <span class="game-logo-kicker">PROTECTED RESERVE EMERGENCY</span>
+              <img src="assets/objects/sanctuary-emblem.svg" alt="Sanctuary Emblem" width="54" height="54" style="margin-bottom:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.45));">
+              <div><span class="game-logo-kicker">PROTECTED RESERVE EMERGENCY</span></div>
               <h1 class="game-logo-title">WILDLIFE RESCUE</h1>
               <div class="game-logo-subtitle">THE CALL OF THE WILD</div>
             </div>
@@ -404,6 +405,7 @@
       this._renderModal(`
         <div class="menu-backdrop">
           <div class="menu-card compact">
+            <img src="assets/characters/ranger-badge.svg" alt="Ranger Badge" width="56" height="56" style="margin-bottom:8px;">
             <h2>🌿 Wildlife Rescue</h2>
             <p style="color:#f5b942;margin:6px 0 14px;font-weight:700;">THE CALL OF THE WILD</p>
             <p style="font-size:0.9rem;line-height:1.55;color:#d6eadc;">
