@@ -4,6 +4,6 @@
   "description": "Wildlife Rescue – The Call of the Wild: 5-level HTML5 Canvas nature action-puzzle game",
   "private": true,
   "scripts": {
-    "test": "node tests/levelReachability.test.js && node tests/gameSystems.test.js && node tests/hazardsAndPlanks.test.js && node tests/audioAndInput.test.js && node tests/victoryAndStates.test.js && node tests/fullPlaythrough.test.js"
+    "test": "node tests/levelReachability.test.js && node tests/gameSystems.test.js && node tests/hazardsAndPlanks.test.js && node tests/audioAndInput.test.js && node tests/victoryAndStates.test.js && node tests/fullPlaythrough.test.js && node tests/engineAll5Levels.test.js"
   }
 }
