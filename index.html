@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Rescue – The Call of the Wild</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/menu.css">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+  <div id="app-shell">
+    <div id="canvas-stage">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="Wildlife Rescue Game Canvas"></canvas>
+
+      <!-- Floating HUD Overlay (shown during active gameplay) -->
+      <div id="hud-overlay" class="hidden" aria-live="polite">
+        <div class="hud-top-bar">
+          <div class="hud-group hud-level-badge">
+            <span class="hud-eyebrow" id="hud-level-num">LEVEL 1</span>
+            <span class="hud-title" id="hud-level-name">Forest First Aid</span>
+          </div>
+
+          <div class="hud-group hud-stats">
+            <div class="hud-pill" title="Rescued Animals">
+              <span class="pill-icon">🦌</span>
+              <span class="pill-label">Rescued</span>
+              <span class="pill-value" id="hud-rescued">0 / 1</span>
+            </div>
+            <div class="hud-pill" title="First-Aid Medkits">
+              <span class="pill-icon">🩺</span>
+              <span class="pill-label">Medkits</span>
+              <span class="pill-value" id="hud-medkits">3</span>
+            </div>
+            <div class="hud-pill" title="Rope & Plank Gear">
+              <span class="pill-icon">🪢</span>
+              <span class="pill-label">Gear</span>
+              <span class="pill-value" id="hud-gear">1</span>
+            </div>
+            <div class="hud-pill" title="Rescue Score">
+              <span class="pill-icon">⭐</span>
+              <span class="pill-label">Score</span>
+              <span class="pill-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-pill" title="Remaining Time">
+              <span class="pill-icon">⏱️</span>
+              <span class="pill-label">Time</span>
+              <span class="pill-value" id="hud-timer">03:00</span>
+            </div>
+          </div>
+
+          <div class="hud-group hud-actions">
+            <button id="btn-route-toggle" class="hud-btn" title="Toggle Safe Route Scanner (Q)">🧭 Route</button>
+            <button id="btn-mute-hud" class="hud-btn" title="Toggle Audio (M)">🔊</button>
+            <button id="btn-restart-hud" class="hud-btn" title="Restart Level (R)">↻</button>
+            <button id="btn-pause-hud" class="hud-btn" title="Pause Game (ESC)">⏸</button>
+          </div>
+        </div>
+
+        <div class="hud-vitals-bar">
+          <div class="vital-meter">
+            <span class="vital-label">❤️ Health</span>
+            <div class="meter-track"><div class="meter-fill health-fill" id="hud-health-bar"></div></div>
+            <span class="vital-num" id="hud-health-val">100</span>
+          </div>
+          <div class="vital-meter">
+            <span class="vital-label">⚡ Stamina</span>
+            <div class="meter-track"><div class="meter-fill stamina-fill" id="hud-stamina-bar"></div></div>
+            <span class="vital-num" id="hud-stamina-val">100</span>
+          </div>
+          <div class="objective-banner">
+            <span class="obj-tag">OBJECTIVE:</span>
+            <span id="hud-objective">Navigate safe paths and rescue the injured deer.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal / Menu Screen Layer -->
+      <div id="ui-overlay"></div>
+    </div>
+  </div>
+
+  <!-- Core Scripts (classic ordered load for universal file:// & http:// compatibility) -->
+  <script src="js/gameState.js"></script>
+  <script src="js/saveManager.js"></script>
+  <script src="js/audioManager.js"></script>
+  <script src="js/inputManager.js"></script>
+  <script src="js/terrainManager.js"></script>
+  <script src="js/collisionManager.js"></script>
+  <script src="js/routeManager.js"></script>
+  <script src="js/switchManager.js"></script>
+  <script src="js/resourceManager.js"></script>
+  <script src="js/animalManager.js"></script>
+  <script src="js/rescueManager.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/levelManager.js"></script>
+  <script src="js/uiManager.js"></script>
+  <script src="js/gameEngine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

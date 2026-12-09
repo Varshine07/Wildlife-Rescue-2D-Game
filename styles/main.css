@@ -1,0 +1,124 @@
+:root {
+  --bg-deep: #091710;
+  --bg-canopy: #12291c;
+  --panel-glass: rgba(13, 31, 22, 0.86);
+  --panel-border: rgba(145, 214, 150, 0.28);
+  --accent-emerald: #4cc978;
+  --accent-gold: #f5b942;
+  --accent-coral: #e85a4f;
+  --accent-sky: #5cc4e8;
+  --text-light: #f4f7f2;
+  --text-muted: #b6cabd;
+  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --font-display: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #193826 0%, #091710 75%);
+  color: var(--text-light);
+  font-family: var(--font-body);
+}
+
+#app-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+#canvas-stage {
+  position: relative;
+  width: min(100%, calc((100vh - 20px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft), 0 0 0 2px rgba(130, 204, 145, 0.22);
+  background: #0d2116;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4cc978 0%, #2a9d57 100%);
+  color: #072212;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px rgba(46, 173, 95, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(76, 201, 120, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-light);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(182, 224, 190, 0.28);
+  font-size: 0.95rem;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e85a4f 0%, #c0392b 100%);
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f7c95c 0%, #df9b26 100%);
+  color: #261602;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(245, 185, 66, 0.32);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+}
