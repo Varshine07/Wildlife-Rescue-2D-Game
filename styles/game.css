@@ -170,3 +170,34 @@
   font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
+
+@media (max-width: 980px) {
+  #hud-overlay {
+    padding: 5px 8px;
+    gap: 4px;
+  }
+  .hud-top-bar {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .hud-level-badge {
+    min-width: 110px;
+  }
+  .hud-title {
+    font-size: 0.8rem;
+  }
+  .hud-pill {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+  }
+  .pill-label {
+    display: none;
+  }
+  .hud-vitals-bar {
+    padding: 3px 8px;
+    gap: 8px;
+  }
+  .meter-track {
+    width: 60px;
+  }
+}
