@@ -266,11 +266,20 @@
 
       // Handle [E] or Canvas Click interactions
       const clicked = this.input.consumeClick();
-      const wantsInteract =
-        this.input.consumeAction() ||
-        (clicked && WR.utils.dist(clicked.x, clicked.y, this.player.x, this.player.y) <= 78);
-
-      if (wantsInteract && !this.rescue.isRescuing()) {
+      if (clicked && !this.rescue.isRescuing()) {
+        if (WR.utils.dist(clicked.x, clicked.y, this.player.x, this.player.y) <= 78) {
+          this._handleInteraction();
+        } else {
+          // Check if player clicked on a distant animal or switch to give helpful distance feedback
+          const farAnimal = this.animals.findNearbyInjured(clicked.x, clicked.y, 28);
+          const farSwitch = this.switches.findNearbySwitch(clicked.x, clicked.y, 28);
+          if (farAnimal) {
+            this.rescue.pushToast(`Move closer to ${farAnimal.name} and press [E] to rescue.`, '#ffd166', 2.0);
+          } else if (farSwitch && !farSwitch.activated) {
+            this.rescue.pushToast(`Move closer to ${farSwitch.name} and press [E] to activate.`, '#ffd166', 2.0);
+          }
+        }
+      } else if (this.input.consumeAction() && !this.rescue.isRescuing()) {
         this._handleInteraction();
       }
 
