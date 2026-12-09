@@ -8,7 +8,7 @@
       this.terrain = terrainManager;
     }
 
-    canOccupyPoint(x, y, radius, fromElev = null, ignoreHazards = false) {
+    canOccupyPoint(x, y, radius, fromElev = null, ignoreHazards = false, fromType = null) {
       const minX = x - radius;
       const maxX = x + radius;
       const minY = y - radius;
@@ -40,7 +40,12 @@
           const targetElev = this.terrain.getElevation(col, row);
           const diff = Math.abs(targetElev - fromElev);
           if (diff > 1) return false;
-          if (diff === 1 && type !== WR.TERRAIN.CLIMB_ZONE && centerType !== WR.TERRAIN.CLIMB_ZONE) {
+          if (
+            diff === 1 &&
+            type !== WR.TERRAIN.CLIMB_ZONE &&
+            centerType !== WR.TERRAIN.CLIMB_ZONE &&
+            fromType !== WR.TERRAIN.CLIMB_ZONE
+          ) {
             return false;
           }
         }
@@ -77,6 +82,7 @@
     moveEntity(entity, vx, vy, dt) {
       const fromTile = WR.utils.worldToTile(entity.x, entity.y);
       const fromElev = this.terrain.getElevation(fromTile.col, fromTile.row);
+      const fromType = this.terrain.getTile(fromTile.col, fromTile.row);
       const radius = entity.radius || 12;
 
       let nextX = entity.x;
@@ -85,7 +91,7 @@
 
       if (vx !== 0) {
         const candX = entity.x + vx * dt;
-        if (this.canOccupyPoint(candX, entity.y, radius, fromElev, entity.isJumping)) {
+        if (this.canOccupyPoint(candX, entity.y, radius, fromElev, entity.isJumping, fromType)) {
           nextX = candX;
         } else {
           blocked = true;
@@ -95,8 +101,9 @@
       if (vy !== 0) {
         const curTile = WR.utils.worldToTile(nextX, entity.y);
         const curElev = this.terrain.getElevation(curTile.col, curTile.row);
+        const curType = this.terrain.getTile(curTile.col, curTile.row);
         const candY = entity.y + vy * dt;
-        if (this.canOccupyPoint(nextX, candY, radius, curElev, entity.isJumping)) {
+        if (this.canOccupyPoint(nextX, candY, radius, curElev, entity.isJumping, curType)) {
           nextY = candY;
         } else {
           blocked = true;
