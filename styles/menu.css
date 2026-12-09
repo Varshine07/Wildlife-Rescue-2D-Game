@@ -297,3 +297,15 @@
   font-weight: 800;
   color: var(--accent-gold);
 }
+
+@media (max-width: 820px) {
+  .menu-card {
+    padding: 18px 18px;
+  }
+  .guide-columns {
+    grid-template-columns: 1fr;
+  }
+  .main-menu-buttons {
+    grid-template-columns: 1fr;
+  }
+}
