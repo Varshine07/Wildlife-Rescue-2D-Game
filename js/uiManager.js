@@ -37,23 +37,27 @@
     _bindHudButtons() {
       if (this.btnRoute) {
         this.btnRoute.addEventListener('click', () => {
+          this.btnRoute.blur();
           this.audio.playClick();
           this.onAction('toggleRoute');
         });
       }
       if (this.btnMute) {
         this.btnMute.addEventListener('click', () => {
+          this.btnMute.blur();
           this.onAction('toggleMute');
         });
       }
       if (this.btnRestart) {
         this.btnRestart.addEventListener('click', () => {
+          this.btnRestart.blur();
           this.audio.playClick();
           this.onAction('restartLevel');
         });
       }
       if (this.btnPause) {
         this.btnPause.addEventListener('click', () => {
+          this.btnPause.blur();
           this.audio.playClick();
           this.onAction('togglePause');
         });
