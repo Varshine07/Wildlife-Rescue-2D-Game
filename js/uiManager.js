@@ -302,14 +302,14 @@
       ctx.fillText(`REGION ${levelNum}`, 10, 20);
     }
 
-    showHowToPlay() {
-      this.showHUD(false);
+    showHowToPlay(fromPause = false) {
+      if (!fromPause) this.showHUD(false);
       this._renderModal(`
         <div class="menu-backdrop">
           <div class="menu-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h2>📖 Ranger Field Guide</h2>
-              <button class="btn-secondary" data-action="backMenu">← Back</button>
+              <button class="btn-secondary" data-action="backNav">← Back</button>
             </div>
             <div class="guide-columns">
               <div class="guide-panel">
@@ -342,9 +342,13 @@
           </div>
         </div>
       `);
-      this.overlay.querySelector('[data-action="backMenu"]').addEventListener('click', () => {
+      this.overlay.querySelector('[data-action="backNav"]').addEventListener('click', () => {
         this.audio.playClick();
-        this.showMainMenu();
+        if (fromPause) {
+          this.showPauseMenu();
+        } else {
+          this.showMainMenu();
+        }
       });
     }
 
@@ -464,6 +468,7 @@
             <p style="color:#b6cabd;margin:8px 0 16px;">Take a breath and inspect the safest terrain route.</p>
             <div class="modal-actions" style="flex-direction:column;">
               <button class="btn-primary" data-action="resume">▶ Resume Rescue</button>
+              <button class="btn-secondary" data-action="pauseGuide">📖 Ranger Field Guide</button>
               <button class="btn-secondary" data-action="restartLevel">↻ Restart Level</button>
               <button class="btn-secondary" data-action="levelSelect">🗺️ Level Selection</button>
               <button class="btn-secondary" data-action="mainMenu">🏠 Main Menu</button>
@@ -474,7 +479,12 @@
       this.overlay.querySelectorAll('[data-action]').forEach((btn) => {
         btn.addEventListener('click', () => {
           this.audio.playClick();
-          this.onAction(btn.getAttribute('data-action'));
+          const act = btn.getAttribute('data-action');
+          if (act === 'pauseGuide') {
+            this.showHowToPlay(true);
+          } else {
+            this.onAction(act);
+          }
         });
       });
     }
