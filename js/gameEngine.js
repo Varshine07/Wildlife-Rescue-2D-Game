@@ -402,6 +402,7 @@
         this.player.render(ctx);
         this.terrain.renderForegroundEffects(ctx);
         this._renderNearbyPlankPrompt(ctx);
+        this._renderTerrainActionCue(ctx);
         this._renderTutorialTip(ctx);
         this.rescue.renderToasts(ctx);
       }
@@ -428,6 +429,36 @@
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('[E] Deploy Plank (1 Gear)', pos.x, pos.y - 29);
+      ctx.restore();
+    }
+
+    _renderTerrainActionCue(ctx) {
+      const pTile = WR.utils.worldToTile(this.player.x, this.player.y);
+      let cue = null;
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const t = this.terrain.getTile(pTile.col + dc, pTile.row + dr);
+          if (t === WR.TERRAIN.JUMP_GAP) {
+            cue = '[SPACE] Leap Stream Gap';
+          } else if (t === WR.TERRAIN.CLIMB_ZONE) {
+            cue = 'Climb Cliff Rope (Move Across)';
+          }
+        }
+      }
+      if (!cue) return;
+      ctx.save();
+      ctx.fillStyle = 'rgba(10, 26, 17, 0.88)';
+      ctx.strokeStyle = '#5cc4e8';
+      ctx.lineWidth = 1.4;
+      const w = 186;
+      ctx.beginPath();
+      ctx.roundRect(this.player.x - w / 2, this.player.y - 54, w, 21, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#dff7ff';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(cue, this.player.x, this.player.y - 40);
       ctx.restore();
     }
 
