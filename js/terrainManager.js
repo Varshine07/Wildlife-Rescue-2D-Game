@@ -18,9 +18,13 @@
       this.plankAnchors = [];
       this.decorations = [];
       this.particles = [];
+      this.waterfalls = [];
+      this.lilypads = [];
       this.time = 0;
       this.rockfallPhase = 0;
       this.tidePhase = 0;
+      this._staticCache = null;
+      this._cacheDirty = true;
     }
 
     loadLevel(levelConfig) {
@@ -34,9 +38,12 @@
       this.plankAnchors = (levelConfig.plankAnchors || []).map((p) => ({ ...p, deployed: false }));
       this.decorations = [];
       this.particles = [];
+      this.waterfalls = [];
+      this.lilypads = [];
       this.time = 0;
       this.rockfallPhase = 0;
       this.tidePhase = 0;
+      this._cacheDirty = true;
 
       const blueprint = levelConfig.map;
       for (let r = 0; r < this.rows; r++) {
@@ -102,6 +109,19 @@
               offsetY: ((seed >> 6) % 22) + 9,
               phase: rnd * Math.PI * 2
             });
+          } else if (t === WR.TERRAIN.DEEP_WATER && (this.biome === 'marsh' || this.biome === 'frontier') && rnd < 0.25) {
+            this.lilypads.push({
+              col: c,
+              row: r,
+              offsetX: 12 + (seed % 16),
+              offsetY: 12 + ((seed >> 4) % 16),
+              hasBloom: seed % 3 === 0,
+              phase: rnd * Math.PI * 2
+            });
+          }
+
+          if (r === WR.PLAY_START_ROW && t === WR.TERRAIN.DEEP_WATER && (this.biome === 'river' || this.biome === 'frontier')) {
+            this.waterfalls.push({ col: c, row: r });
           }
         }
       }
@@ -136,7 +156,10 @@
 
     setTile(col, row, terrainType) {
       if (col >= 0 && col < this.cols && row >= 0 && row < this.rows) {
-        this.grid[row][col] = terrainType;
+        if (this.grid[row][col] !== terrainType) {
+          this.grid[row][col] = terrainType;
+          this._cacheDirty = true;
+        }
       }
     }
 
@@ -155,7 +178,7 @@
       const cur = (this.unstableTimers.get(key) || 0) + dt;
       this.unstableTimers.set(key, cur);
       if (cur >= 1.15) {
-        this.grid[row][col] = WR.TERRAIN.COLLAPSED;
+        this.setTile(col, row, WR.TERRAIN.COLLAPSED);
         this.collapsedTiles.add(key);
         return true;
       }
@@ -238,19 +261,102 @@
       return null;
     }
 
-    render(ctx) {
-      this._renderBackdrop(ctx);
+    _ensureStaticCache() {
+      if (typeof document === 'undefined') return null;
+      if (!this._staticCache) {
+        this._staticCache = document.createElement('canvas');
+        this._staticCache.width = WR.GAME_WIDTH;
+        this._staticCache.height = WR.GAME_HEIGHT;
+      }
+      if (this._cacheDirty) {
+        const cctx = this._staticCache.getContext('2d');
+        this._renderBackdrop(cctx);
+        const ts = this.tileSize;
+        for (let r = 0; r < this.rows; r++) {
+          for (let c = 0; c < this.cols; c++) {
+            const t = this.grid[r][c];
+            if (t !== WR.TERRAIN.DEEP_WATER && t !== WR.TERRAIN.MUD && t !== WR.TERRAIN.UNSTABLE_GROUND) {
+              this._renderTile(cctx, c, r, c * ts, r * ts, ts);
+            }
+          }
+        }
+        this._cacheDirty = false;
+      }
+      return this._staticCache;
+    }
 
+    render(ctx) {
       const ts = this.tileSize;
-      for (let r = 0; r < this.rows; r++) {
-        for (let c = 0; c < this.cols; c++) {
-          this._renderTile(ctx, c, r, c * ts, r * ts, ts);
+      const cache = this._ensureStaticCache();
+      if (cache) {
+        ctx.drawImage(cache, 0, 0);
+        // Render only animated tiles on top of cached static terrain
+        for (let r = 0; r < this.rows; r++) {
+          for (let c = 0; c < this.cols; c++) {
+            const t = this.grid[r][c];
+            if (t === WR.TERRAIN.DEEP_WATER || t === WR.TERRAIN.MUD || t === WR.TERRAIN.UNSTABLE_GROUND) {
+              this._renderTile(ctx, c, r, c * ts, r * ts, ts);
+            }
+          }
+        }
+      } else {
+        this._renderBackdrop(ctx);
+        for (let r = 0; r < this.rows; r++) {
+          for (let c = 0; c < this.cols; c++) {
+            this._renderTile(ctx, c, r, c * ts, r * ts, ts);
+          }
         }
       }
 
+      this._renderWaterfallsAndLilies(ctx);
       this._renderDecorations(ctx);
       this._renderPlankAnchors(ctx);
       this._renderHazardTelegraphs(ctx);
+    }
+
+    _renderWaterfallsAndLilies(ctx) {
+      const ts = this.tileSize;
+      for (const lp of this.lilypads) {
+        if (this.grid[lp.row]?.[lp.col] !== WR.TERRAIN.DEEP_WATER) continue;
+        const bob = Math.sin(this.time * 1.8 + lp.phase) * 1.2;
+        const wx = lp.col * ts + lp.offsetX;
+        const wy = lp.row * ts + lp.offsetY + bob;
+        ctx.fillStyle = '#4f9e51';
+        ctx.beginPath();
+        ctx.arc(wx, wy, 7, 0.35, Math.PI * 2 - 0.1);
+        ctx.lineTo(wx, wy);
+        ctx.closePath();
+        ctx.fill();
+        if (lp.hasBloom) {
+          ctx.fillStyle = '#ffa6c1';
+          ctx.beginPath();
+          ctx.arc(wx + 1, wy - 1, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (const wf of this.waterfalls) {
+        const x = wf.col * ts;
+        const y = (wf.row - 1) * ts;
+        const flow = (this.time * 28) % 16;
+        ctx.save();
+        ctx.fillStyle = '#2d8ac4';
+        ctx.fillRect(x + 4, y + 8, ts - 8, ts - 6);
+        ctx.strokeStyle = 'rgba(220, 248, 255, 0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x + 12, y + 10 + flow * 0.4);
+        ctx.lineTo(x + 12, y + 26 + flow * 0.4);
+        ctx.moveTo(x + 26, y + 6 + flow * 0.6);
+        ctx.lineTo(x + 26, y + 24 + flow * 0.6);
+        ctx.stroke();
+        // Foam pool at base
+        ctx.fillStyle = 'rgba(235, 250, 255, 0.68)';
+        ctx.beginPath();
+        ctx.ellipse(x + ts / 2, y + ts + 2, 16 + Math.sin(this.time * 7) * 2, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
     }
 
     renderForegroundEffects(ctx) {
