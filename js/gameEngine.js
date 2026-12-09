@@ -206,6 +206,10 @@
           this.handleUIAction('skipIntro');
           return;
         }
+        if (this.input.wasPressed('Enter') || this.input.wasPressed('Space')) {
+          this.handleUIAction('nextIntro');
+          return;
+        }
         if (this.introTimer >= 8.0) {
           this.handleUIAction('nextIntro');
         }
@@ -222,6 +226,10 @@
       ) {
         if (this.state === WR.STATES.PAUSED && this.input.wasPressed('Escape')) {
           this.togglePause();
+        } else if (this.state === WR.STATES.LEVEL_INTRO && (this.input.wasPressed('Enter') || this.input.wasPressed('Space'))) {
+          this.handleUIAction('beginPlay');
+        } else if (this.state === WR.STATES.LEVEL_COMPLETE && this.input.wasPressed('Enter')) {
+          this.handleUIAction(this.currentLevel.number < this.levels.getTotalLevels() ? 'nextLevel' : 'showVictory');
         } else if (this.state === WR.STATES.GAME_OVER && this.input.wasPressed('KeyR')) {
           this.loadLevel(this.currentLevel.number, true);
         }
