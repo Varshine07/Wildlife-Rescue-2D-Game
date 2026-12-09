@@ -124,7 +124,7 @@
 }
 
 .meter-track {
-  width: 84px;
+  width: 72px;
   height: 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
@@ -154,10 +154,11 @@
 
 .objective-banner {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8rem;
+  font-size: clamp(0.68rem, 0.98vw, 0.8rem);
   color: #e7f6ea;
   overflow: hidden;
   text-overflow: ellipsis;
