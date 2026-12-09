@@ -594,11 +594,21 @@
         ctx.strokeRect(x + 4, y + 4, ts - 8, ts - 8);
         ctx.setLineDash([]);
       } else if (t === WR.TERRAIN.CLIFF_WALL) {
-        ctx.fillStyle = '#3f474d';
+        ctx.fillStyle = '#384046';
         ctx.fillRect(x, y, ts, ts);
-        ctx.fillStyle = '#576169';
-        ctx.fillRect(x + 2, y + 2, ts - 4, 14);
-        ctx.fillStyle = '#2d3338';
+        ctx.fillStyle = '#535d66';
+        ctx.beginPath();
+        ctx.moveTo(x + 2, y + 18);
+        ctx.lineTo(x + 12, y + 4);
+        ctx.lineTo(x + 27, y + 6);
+        ctx.lineTo(x + 38, y + 16);
+        ctx.lineTo(x + 38, y + 26);
+        ctx.lineTo(x + 2, y + 26);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#6c7782';
+        ctx.fillRect(x + 6, y + 5, 16, 4);
+        ctx.fillStyle = '#262c30';
         ctx.fillRect(x, y + ts - 8, ts, 8);
       } else if (t === WR.TERRAIN.CLOSED_GATE) {
         ctx.fillStyle = grassBase;
@@ -621,20 +631,52 @@
       } else if (t === WR.TERRAIN.BUSH_WALL) {
         ctx.fillStyle = grassBase;
         ctx.fillRect(x, y, ts, ts);
-        // Layered lush tree/bush canopy
-        ctx.fillStyle = '#1b4d24';
-        ctx.beginPath();
-        ctx.arc(x + 20, y + 22, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#2a6f35';
-        ctx.beginPath();
-        ctx.arc(x + 15, y + 17, 11, 0, Math.PI * 2);
-        ctx.arc(x + 26, y + 18, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#3f9149';
-        ctx.beginPath();
-        ctx.arc(x + 20, y + 13, 8, 0, Math.PI * 2);
-        ctx.fill();
+        if (this.biome === 'marsh') {
+          // Misty cypress tree & mossy base
+          ctx.fillStyle = '#503d2a';
+          ctx.fillRect(x + 17, y + 22, 6, 15);
+          ctx.fillStyle = '#235237';
+          ctx.beginPath();
+          ctx.arc(x + 20, y + 18, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#377a52';
+          ctx.beginPath();
+          ctx.arc(x + 18, y + 13, 10, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (seed % 3 === 0) {
+          // Layered evergreen pine tree
+          ctx.fillStyle = '#52341c';
+          ctx.fillRect(x + 17, y + 26, 6, 11);
+          ctx.fillStyle = '#184b27';
+          ctx.beginPath();
+          ctx.moveTo(x + 20, y + 4);
+          ctx.lineTo(x + 5, y + 28);
+          ctx.lineTo(x + 35, y + 28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#28703b';
+          ctx.beginPath();
+          ctx.moveTo(x + 20, y + 2);
+          ctx.lineTo(x + 9, y + 20);
+          ctx.lineTo(x + 31, y + 20);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Lush broadleaf sanctuary canopy
+          ctx.fillStyle = '#1b4d24';
+          ctx.beginPath();
+          ctx.arc(x + 20, y + 22, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#2a6f35';
+          ctx.beginPath();
+          ctx.arc(x + 15, y + 17, 11, 0, Math.PI * 2);
+          ctx.arc(x + 26, y + 18, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#3f9149';
+          ctx.beginPath();
+          ctx.arc(x + 20, y + 13, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       // Draw crisp cliff drop edge when adjacent south tile has lower elevation
