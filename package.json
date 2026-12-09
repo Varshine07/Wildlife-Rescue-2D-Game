@@ -1,0 +1,9 @@
+{
+  "name": "wildlife-rescue-call-of-the-wild",
+  "version": "1.0.0",
+  "description": "Wildlife Rescue – The Call of the Wild: 5-level HTML5 Canvas nature action-puzzle game",
+  "private": true,
+  "scripts": {
+    "test": "node tests/levelReachability.test.js && node tests/gameSystems.test.js && node tests/hazardsAndPlanks.test.js && node tests/audioAndInput.test.js"
+  }
+}
